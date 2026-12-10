@@ -2,8 +2,8 @@ name: Polygon Data Relay
 
 on:
   schedule:
-    # Runs every Tuesday at 8:45am ET (12:45 UTC)
-    - cron: '45 12 * * 2'
+    # Runs every Tuesday at 8:45am ET (13:45 UTC in winter, 12:45 UTC in summer; set to 13:45 for EST)
+    - cron: '45 13 * * 2'
   workflow_dispatch:  # allows manual trigger anytime
 
 jobs:
@@ -16,30 +16,36 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch Polygon options data
+      - name: Fetch Polygon data
         env:
           POLYGON_KEY: ${{ secrets.POLYGON_KEY }}
         run: |
           mkdir -p data
+          FAILED=""
 
-          # SPY $480 put Mar 2027
-          curl -s "https://api.polygon.io/v3/snapshot/options/SPY/O:SPY270319P00480000?apiKey=$POLYGON_KEY" \
-            > data/spy_480_put.json
+          # fetch <output file> <url>: saves the response and records any failure instead of silently writing junk
+          fetch() {
+            code=$(curl -s -o "data/$1" -w "%{http_code}" "$2")
+            if [ "$code" != "200" ]; then FAILED="$FAILED $1:$code"; fi
+          }
 
-          # SPY $440 put Mar 2027
-          curl -s "https://api.polygon.io/v3/snapshot/options/SPY/O:SPY270319P00440000?apiKey=$POLYGON_KEY" \
-            > data/spy_440_put.json
+          # ---- HEDGES ----
+          # SPY $460 put, Dec 17 2027 (102 contracts held)
+          fetch spy_460_put_dec27.json "https://api.polygon.io/v3/snapshot/options/SPY/O:SPY271217P00460000?apiKey=$POLYGON_KEY"
 
-          # SPY $400 put Dec 2027
-          curl -s "https://api.polygon.io/v3/snapshot/options/SPY/O:SPY271219P00400000?apiKey=$POLYGON_KEY" \
-            > data/spy_400_put.json
+          # ---- MOONSHOT SLEEVE ----
+          # Add the exact contracts here after they are bought (Jan 2027). Format:
+          # fetch crwd_call.json "https://api.polygon.io/v3/snapshot/options/CRWD/O:CRWD<YYMMDD>C<strike x1000, 8 digits>?apiKey=$POLYGON_KEY"
+          # fetch zs_call.json   "https://api.polygon.io/v3/snapshot/options/ZS/O:ZS<YYMMDD>C<strike x1000, 8 digits>?apiKey=$POLYGON_KEY"
+          # fetch tlt_put.json   "https://api.polygon.io/v3/snapshot/options/TLT/O:TLT<YYMMDD>P<strike x1000, 8 digits>?apiKey=$POLYGON_KEY"
 
-          # AVGO Dec 2026 chain (top 10 strikes near ATM)
-          curl -s "https://api.polygon.io/v3/reference/options/contracts?underlying_ticker=AVGO&expiration_date=2026-12-19&limit=10&apiKey=$POLYGON_KEY" \
-            > data/avgo_dec26_chain.json
+          # ---- PRICES (previous close) for holdings and watch list ----
+          for T in SPY QQQ VTI VXUS SGOV TAIL CIBR CRWD ZS TLT HYG RTX NVDA; do
+            fetch "prev_${T}.json" "https://api.polygon.io/v2/aggs/ticker/${T}/prev?adjusted=true&apiKey=$POLYGON_KEY"
+          done
 
-          # Timestamp
-          echo "{\"fetched_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > data/meta.json
+          # Timestamp + failure list, so the monitor can tell stale or broken data apart from good data
+          echo "{\"fetched_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\", \"failed\": \"${FAILED# }\"}" > data/meta.json
 
       - name: Commit and push data
         run: |
