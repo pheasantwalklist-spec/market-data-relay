@@ -23,10 +23,17 @@ jobs:
           mkdir -p data
           FAILED=""
 
-          # fetch <output file> <url>: saves the response and records any failure instead of silently writing junk
+          # fetch <output file> <url>: saves the response and records any failure instead of silently writing junk.
+          # Polygon's free plan allows 5 calls per minute, so wait 13 seconds after each call.
+          # If a call still gets rate-limited (429), wait a full minute and try once more.
           fetch() {
             code=$(curl -s -o "data/$1" -w "%{http_code}" "$2")
+            if [ "$code" = "429" ]; then
+              sleep 61
+              code=$(curl -s -o "data/$1" -w "%{http_code}" "$2")
+            fi
             if [ "$code" != "200" ]; then FAILED="$FAILED $1:$code"; fi
+            sleep 13
           }
 
           # ---- HEDGES ----
