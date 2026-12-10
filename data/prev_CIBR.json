@@ -1,1 +1,1 @@
-{"status":"ERROR","request_id":"dca61615998e20016c71a71df6f014e1","error":"You've exceeded the maximum requests per minute, please wait or upgrade your subscription to continue. https://massive.com/pricing"}
+{"ticker":"CIBR","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"CIBR","v":2.269413e+06,"vw":110.1746,"o":110.82,"c":109.59,"h":111.52,"l":108.56,"t":1796781600000,"n":32738}],"status":"OK","request_id":"99dbf0280a4b136291379d782a3fa941","count":1}

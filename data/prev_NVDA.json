@@ -1,1 +1,1 @@
-{"status":"ERROR","request_id":"a7a601e6428e56e3d4e4c9de6371c02a","error":"You've exceeded the maximum requests per minute, please wait or upgrade your subscription to continue. https://massive.com/pricing"}
+{"ticker":"NVDA","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"NVDA","v":2.76086267e+08,"vw":131.9334,"o":129.96,"c":132.82,"h":134.39,"l":128.76,"t":1796781600000,"n":3174353}],"status":"OK","request_id":"ce244c90fd72fe9b30eff37e41d771b8","count":1}

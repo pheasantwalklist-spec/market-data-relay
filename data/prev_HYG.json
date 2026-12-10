@@ -1,1 +1,1 @@
-{"status":"ERROR","request_id":"967eee90e3b91b33600c3a68804c940d","error":"You've exceeded the maximum requests per minute, please wait or upgrade your subscription to continue. https://massive.com/pricing"}
+{"ticker":"HYG","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"HYG","v":3.9448132e+07,"vw":76.3257,"o":76.24,"c":76.34,"h":76.4,"l":76.16,"t":1796781600000,"n":46960}],"status":"OK","request_id":"e1f047c84a6279c5003786365837134a","count":1}

@@ -1,1 +1,1 @@
-{"status":"ERROR","request_id":"fbcc8fbf2799c8ee7c93b562743e8d78","error":"You've exceeded the maximum requests per minute, please wait or upgrade your subscription to continue. https://massive.com/pricing"}
+{"ticker":"CRWD","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"CRWD","v":8.945241e+06,"vw":248.6879,"o":247.875,"c":246.37,"h":253.37,"l":245.34,"t":1796781600000,"n":164587}],"status":"OK","request_id":"743cb1580fea20203c4e5f292d36bc02","count":1}

@@ -1,1 +1,1 @@
-{"status":"ERROR","request_id":"8934f722c30e2b6e34ae436405ad7792","error":"You've exceeded the maximum requests per minute, please wait or upgrade your subscription to continue. https://massive.com/pricing"}
+{"ticker":"TLT","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"TLT","v":3.6831729e+07,"vw":81.0593,"o":80.9,"c":81.07,"h":81.435,"l":80.6445,"t":1796781600000,"n":80696}],"status":"OK","request_id":"ae52948ef4a09330718e48a1cf77c49f","count":1}

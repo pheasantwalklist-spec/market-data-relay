@@ -1,1 +1,1 @@
-{"status":"ERROR","request_id":"655930dc55486a233554b6ef0371b81c","error":"You've exceeded the maximum requests per minute, please wait or upgrade your subscription to continue. https://massive.com/pricing"}
+{"ticker":"RTX","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"RTX","v":3.076703e+06,"vw":205.0735,"o":204.14,"c":205.62,"h":206.25,"l":202.65,"t":1796781600000,"n":59157}],"status":"OK","request_id":"46fb9dc53bfee7e430d66f48f52ee93e","count":1}
