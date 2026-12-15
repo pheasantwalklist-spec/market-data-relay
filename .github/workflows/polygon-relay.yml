@@ -2,8 +2,8 @@ name: Polygon Data Relay
 
 on:
   schedule:
-    # Runs every Tuesday at 8:45am ET (13:45 UTC in winter, 12:45 UTC in summer; set to 13:45 for EST)
-    - cron: '45 13 * * 2'
+# Runs Monday 6:17pm ET (23:17 UTC), after the close. Slack for GitHub's late schedules.
+    - cron: '17 23 * * 1'
   workflow_dispatch:  # allows manual trigger anytime
 
 jobs:
@@ -47,7 +47,7 @@ jobs:
           # fetch tlt_put.json   "https://api.polygon.io/v3/snapshot/options/TLT/O:TLT<YYMMDD>P<strike x1000, 8 digits>?apiKey=$POLYGON_KEY"
 
           # ---- PRICES (previous close) for holdings and watch list ----
-          for T in SPY QQQ VTI VXUS SGOV TAIL CIBR CRWD ZS TLT HYG RTX NVDA; do
+          for T in SPY QQQ VTI VXUS TAIL CIBR CRWD ZS TLT HYG RTX NVDA; do
             fetch "prev_${T}.json" "https://api.polygon.io/v2/aggs/ticker/${T}/prev?adjusted=true&apiKey=$POLYGON_KEY"
           done
 
