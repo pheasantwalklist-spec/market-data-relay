@@ -1,1 +1,1 @@
-{"ticker":"TLT","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"TLT","v":3.6831729e+07,"vw":81.0593,"o":80.9,"c":81.07,"h":81.435,"l":80.6445,"t":1796781600000,"n":80696}],"status":"OK","request_id":"ae52948ef4a09330718e48a1cf77c49f","count":1}
+{"ticker":"TLT","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"TLT","v":3.5156035e+07,"vw":82.2114,"o":82.12,"c":82.34,"h":82.415,"l":81.76,"t":1797213600000,"n":73977}],"status":"OK","request_id":"e015053754452eee566b3527f66965ae","count":1}

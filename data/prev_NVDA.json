@@ -1,1 +1,1 @@
-{"ticker":"NVDA","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"NVDA","v":2.76086267e+08,"vw":131.9334,"o":129.96,"c":132.82,"h":134.39,"l":128.76,"t":1796781600000,"n":3174353}],"status":"OK","request_id":"ce244c90fd72fe9b30eff37e41d771b8","count":1}
+{"ticker":"NVDA","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"NVDA","v":2.13387707e+08,"vw":126.3889,"o":127.31,"c":123.62,"h":129.67,"l":123.54,"t":1797213600000,"n":2818401}],"status":"OK","request_id":"55d733f45789fe3e74e721b5e1e9919e","count":1}
