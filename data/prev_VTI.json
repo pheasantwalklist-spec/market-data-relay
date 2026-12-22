@@ -1,1 +1,1 @@
-{"ticker":"VTI","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"VTI","v":4.703803e+06,"vw":347.9259,"o":349.42,"c":344.55,"h":351.45,"l":344.5,"t":1797213600000,"n":131991}],"status":"OK","request_id":"e28d52f70722d90ec85e5481d2ea5d0d","count":1}
+{"ticker":"VTI","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"VTI","v":4.513368e+06,"vw":361.4546,"o":361.85,"c":361.91,"h":362.7699,"l":360.3749,"t":1797818400000,"n":120819}],"status":"OK","request_id":"3585bb6f74b702f6ae0ca8d7fd905cc7","count":1}

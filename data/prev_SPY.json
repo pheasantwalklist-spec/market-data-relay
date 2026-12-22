@@ -1,1 +1,1 @@
-{"ticker":"SPY","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"SPY","v":5.1787555e+07,"vw":703.8198,"o":707.55,"c":697.43,"h":711.64,"l":697.33,"t":1797213600000,"n":674638}],"status":"OK","request_id":"598504d7bfe4e078058d832a64ab17d0","count":1}
+{"ticker":"SPY","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"SPY","v":4.9968946e+07,"vw":730.6393,"o":731.34,"c":731.48,"h":733.445,"l":728.35,"t":1797818400000,"n":592462}],"status":"OK","request_id":"d87f7014e6356f1ec50870fa900bb74f","count":1}

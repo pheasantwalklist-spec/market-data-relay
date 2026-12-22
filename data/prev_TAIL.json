@@ -1,1 +1,1 @@
-{"ticker":"TAIL","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"TAIL","v":602615,"vw":10.5812,"o":10.545,"c":10.67,"h":10.67,"l":10.464,"t":1797213600000,"n":1236}],"status":"OK","request_id":"78a75da2b0aa040b4c40eff54b95d52e","count":1}
+{"ticker":"TAIL","queryCount":1,"resultsCount":1,"adjusted":true,"results":[{"T":"TAIL","v":495875,"vw":9.9948,"o":9.97,"c":9.98,"h":10.02,"l":9.96,"t":1797818400000,"n":1199}],"status":"OK","request_id":"706039ecc8f04286240571c01c3c7f56","count":1}
